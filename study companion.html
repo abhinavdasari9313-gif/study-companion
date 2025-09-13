@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intelligent Study Companion</title>
+  <link rel="stylesheet" href="s2.css">
+</head>
+<body>
+  <header>
+    <h1>Intelligent Study Companion</h1>
+    <nav>
+      <ul>
+        <li><a href="#upload">Upload Content</a></li>
+        <li><a href="#assessment">Generate Assessment</a></li>
+        <li><a href="#analytics">Performance Analytics</a></li>
+        <li><a href="#recommendations">Personalized Recommendations</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Document Processing Capability -->
+    <section id="upload">
+      <h2>Educational Content Upload</h2>
+      <form>
+        <label for="file-upload">Upload PDF or Text File:</label>
+        <input type="file" id="file-upload" name="file-upload" accept=".pdf,.txt">
+        <button type="submit">Process</button>
+      </form>
+    </section>
+
+    <!-- Automated Assessment Generation -->
+    <section id="assessment">
+      <h2>Automated Assessment</h2>
+      <form id="assessment-form">
+        <!-- Dynamically generated questions will appear here -->
+        <div class="question">
+          <label>Sample Question: What is the capital of France?</label>
+          <input type="text" name="answer1" />
+        </div>
+        <!-- Add more dynamically via JavaScript -->
+        <button type="submit">Submit Answers</button>
+      </form>
+    </section>
+
+    <!-- Performance Analytics Dashboard -->
+    <section id="analytics">
+      <h2>Performance Analytics</h2>
+      <div class="dashboard">
+        <div>
+          <h3>Progress</h3>
+          <progress value="70" max="100"></progress>
+          <p>70% Completed</p>
+        </div>
+        <div>
+          <h3>Correct Answers</h3>
+          <p>14/20</p>
+        </div>
+        <!-- More analytics elements as needed -->
+      </div>
+    </section>
+
+    <!-- Personalized Study Recommendations -->
+    <section id="recommendations">
+      <h2>Personalized Study Recommendations</h2>
+      <ul class="recommendations-list">
+        <li>Focus on Chapter 3 for improved results.</li>
+        <li>Revise the concepts of Trigonometry again.</li>
+        <li>Practice more multiple choice questions in weak areas.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Intelligent Study Companion</p>
+  </footer>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
